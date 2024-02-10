@@ -10,6 +10,6 @@ repositories {
 }
 
 dependencies {
-    compile name: "geckolib-forge-1.7.10-3.0.33" //The name of the geckolib file in the lib folder without ".jar"
+    compile name: "geckolib-forge-1.7.10-3.0.0-dev" //The name of the geckolib file in the lib folder without ".jar"
 }
 ```
