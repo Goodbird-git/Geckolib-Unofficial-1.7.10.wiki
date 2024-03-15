@@ -1,4 +1,4 @@
-# Installation
+# Adding to the project
 GeckoLib-Unofficial is lightweight and easy to install  
 You should download the dev version of the mod, put it in the lib folder of your mod (create it if it is missing)  
 And then include it in your build.gradle file  
