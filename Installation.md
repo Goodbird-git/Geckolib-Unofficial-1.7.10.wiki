@@ -1,5 +1,5 @@
 # Installation
-GeckoLib is lightweight and easy to install  
+GeckoLib-Unofficial is lightweight and easy to install  
 You should download the dev version of the mod, put it in the lib folder of your mod (create it if it is missing)  
 And then include it in your build.gradle file  
 ```gradle
@@ -10,6 +10,6 @@ repositories {
 }
 
 dependencies {
-    compile name: "geckolib-forge-1.7.10-3.0.0-dev" //The name of the geckolib file in the lib folder without ".jar"
+    compile name: "geckolib-unofficial-1.7.10-1.x.x-dev" //The name of the geckolib file in the lib folder without ".jar"
 }
 ```
