@@ -5,9 +5,9 @@
  - Animation file
  - Texture file
 2) Create several classes
+ - Entity class
  - Model class
  - Renderer class
- - Entity class
 3) Register an entity, renderer and link an renderer to the entity
 ## Resources
 Let's start from the resource files. In order to create those, you need to use BlockBench app (or [web app](https://web.blockbench.net/)).  
@@ -28,6 +28,7 @@ As an example I'm going to create a simple bat entity. So I have all of the file
 ![image](https://github.com/Goodbird-git/Geckolib-Unofficial-1.7.10/assets/80464896/9693cbd6-b085-4c18-b839-2a4e7ea409f8)
 ## Code
 Now let's move on to the code part of our mod. When creating a mod, a modwriter usually creates three nested folders in the java folder. So the path will look like that: java/domain/username/modid. Modders often use the code of their country as a domain, or it can be just com or net. The username is just the username of the main creator of the mod. And the modid is the unique id of the mod you are writing. But since it is just an example and I'm working in the geckolib mod itself, I'll use java/software/bernie/example. I'll then refer to this folder as the **mod root**.  
+After the creation of a mod root, we need to create to separate it into separate folders(packages) related to specific subjects. The first folder we will create is the **entity** folder. It will contain classes describing the entities our mod adds.
 Then let's create a **client** folder in our mod root. Here will be all of the client-side classes, such as models and renderers. Now in the client folder let's create separate folders for the models and for the renderers. Each of those folder is usually split into armor, entity, tile, item, etc...  
 So now let's create a model class which will be located add modroot/client/model/entity and will be called ExampleEntityModel.
 From now on, a lot of things will be explained as comments to the code in special code sections.
