@@ -28,11 +28,68 @@ As an example I'm going to create a simple bat entity. So I have all of the file
 ![image](https://github.com/Goodbird-git/Geckolib-Unofficial-1.7.10/assets/80464896/9693cbd6-b085-4c18-b839-2a4e7ea409f8)
 ## Code
 Now let's move on to the code part of our mod. When creating a mod, a modwriter usually creates three nested folders in the java folder. So the path will look like that: java/domain/username/modid. Modders often use the code of their country as a domain, or it can be just com or net. The username is just the username of the main creator of the mod. And the modid is the unique id of the mod you are writing. But since it is just an example and I'm working in the geckolib mod itself, I'll use java/software/bernie/example. I'll then refer to this folder as the **mod root**.  
-After the creation of a mod root, we need to create to separate it into separate folders(packages) related to specific subjects. The first folder we will create is the **entity** folder. It will contain classes describing the entities our mod adds.  
-Now it's time to create a GeoExampleEntity class which will be located in the entity folder.
-*From now on, a lot of things will be explained as comments to the code in special code sections.*
+After the creation of a mod root, we need to create to separate it into separate folders(packages) related to specific subjects. The first folder we will create is the **entity** folder. It will contain classes describing the entities our mod adds.   
+Now it's time to create a GeoExampleEntity class which will be located in the entity folder.  
+*From now on, a lot of things will be explained as comments to the code in special code sections.*  
 ```java
+package software.bernie.example.entity; //The package our class is located in
 
+//Imports of the classes used in this class description
+import net.minecraft.entity.EntityCreature;
+import net.minecraft.entity.ai.EntityAIWatchClosest;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.world.World;
+import software.bernie.geckolib3.core.IAnimatable;
+import software.bernie.geckolib3.core.IAnimationTickable;
+import software.bernie.geckolib3.core.PlayState;
+import software.bernie.geckolib3.core.builder.AnimationBuilder;
+import software.bernie.geckolib3.core.controller.AnimationController;
+import software.bernie.geckolib3.core.event.predicate.AnimationEvent;
+import software.bernie.geckolib3.core.manager.AnimationData;
+import software.bernie.geckolib3.core.manager.AnimationFactory;
+
+//Our entity will be derived from the EntityCreature class, meaning that it will be a peaceful creature with some simple AI
+//It will also implement IAnimatable and IAnimationTickable interfaces, which are required for something to have a geckolib animated model
+public class GeoExampleEntity extends EntityCreature implements IAnimatable, IAnimationTickable {
+    //We create a field for an animation factory - a special storage for all of the animation states for our entity
+	private final AnimationFactory factory = new AnimationFactory(this);
+
+    //The constructor of our class, requires a World instance and uses it for the call of super-constructor
+	public GeoExampleEntity(World worldIn) {
+		super(worldIn);
+		this.ignoreFrustumCheck = true; //The entity will be rendered even if it's hitbox is not visible
+        //Here we add an AI task for our entity to watch the closest player in the range of 8 blocks
+		this.tasks.addTask(6, new EntityAIWatchClosest(this, EntityPlayer.class, 8.0F));
+		this.setSize(5F, 5F); //the size of the entity hitbox
+	}
+
+    //This function is called a predicate. It is used to determine what animation should be played based on the entity state
+    //Which is provided in the event argument
+    private <E extends IAnimatable> PlayState predicate(AnimationEvent<E> event) {
+        event.getController().setAnimation(new AnimationBuilder().addAnimation("animation.bat.fly", true));
+        return PlayState.CONTINUE;
+    }
+
+	@Override
+	public void registerControllers(AnimationData data) {
+		data.addAnimationController(new AnimationController<>(this, "controller", 50, this::predicate));
+	}
+
+	@Override
+	public AnimationFactory getFactory() {
+		return this.factory;
+	}
+
+	@Override
+	public int tickTimer() {
+		return ticksExisted;
+	}
+
+	@Override
+	public void tick() {
+		super.onUpdate();
+	}
+}
 ```
 Then let's create a **client** folder in our mod root. Here will be all of the client-side classes, such as models and renderers. Now in the client folder let's create separate folders for the models and for the renderers. Each of those folder is usually split into armor, entity, tile, item, etc...  
 So now let's create a model class which will be located add modroot/client/model/entity and will be called ExampleEntityModel.
