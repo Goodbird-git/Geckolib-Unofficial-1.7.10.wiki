@@ -26,4 +26,5 @@ As an example I'm going to create a simple bat entity. So I have all of the file
 ![image](https://github.com/Goodbird-git/Geckolib-Unofficial-1.7.10/assets/80464896/26496f9f-9639-4c27-84b9-e4d0fe378f9b)  
 ![image](https://github.com/Goodbird-git/Geckolib-Unofficial-1.7.10/assets/80464896/28e7ca93-3996-43ba-b7b4-f40971a14412)  
 ![image](https://github.com/Goodbird-git/Geckolib-Unofficial-1.7.10/assets/80464896/9693cbd6-b085-4c18-b839-2a4e7ea409f8)
-
+## Code
+Now let's move on to the code part of our mod. When creating a mod, a modwriter usually creates three nested folders in the java folder. So the path will look like that: java/domain/username/modid. Modders often use the code of their country as a domain, or it can be just com or net. The username is just the username of the main creator of the mod. And the modid is the unique id of the mod you are writing. But since it is just an example and I'm working in the geckolib mod itself, I'll use java/software/bernie/example. 
