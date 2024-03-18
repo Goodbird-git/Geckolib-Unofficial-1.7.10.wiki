@@ -1,4 +1,5 @@
-In order to create a custom modeled entity you need to
+# Creating a custom modeled entity
+## In order to create a custom modeled entity you need to
 1) Have some resource files
  - model file
  - animation file
@@ -8,3 +9,8 @@ In order to create a custom modeled entity you need to
  - Renderer class
  - Entity class
 3) Register an entity, renderer and link an renderer to the entity
+## Resources
+Let's start from the resource files. In order to create those, you need to use BlockBench app (or web app https://web.blockbench.net/).  
+In order to work with geckolib animated models and export them properly into your mod, you need to install a special plugin called Geckolib Animation Utils   
+![image](https://github.com/Goodbird-git/Geckolib-Unofficial-1.7.10/assets/80464896/74ad1053-8633-4903-96f4-4b2ad87d9adb)
+
