@@ -192,3 +192,5 @@ The renderer is a client-only class, so it should be registered only on the clie
 //We tell that we want to link our renderer to our entity class
 RenderingRegistry.registerEntityRenderingHandler(GeoExampleEntity.class, new ExampleGeoRenderer());
 ```
+## The result
+![image](https://github.com/Goodbird-git/Geckolib-Unofficial-1.7.10/assets/80464896/41c5984f-a2b5-4107-bdb6-7364792187da)
