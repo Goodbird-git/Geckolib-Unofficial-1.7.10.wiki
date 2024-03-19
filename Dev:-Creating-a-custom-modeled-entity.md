@@ -134,9 +134,9 @@ public class ExampleEntityModel extends AnimatedTickingGeoModel<GeoExampleEntity
 	public void setLivingAnimations(GeoExampleEntity entity, Integer uniqueID, AnimationEvent animationEvent) {
 		super.setLivingAnimations(entity, uniqueID, animationEvent); //We call the super-function
 		IBone head = this.getAnimationProcessor().getBone("head"); //Then we take the head bone
-        //We get the model data for an entity
+        	//We get the model data for an entity
 		EntityModelData extraData = (EntityModelData) animationEvent.getExtraDataOfType(EntityModelData.class).get(0);
-        //And we set the head bone rotation to the interpolated pitch and yaw rotations of an entity
+        	//And we set the head bone rotation to the interpolated pitch and yaw rotations of an entity
 		head.setRotationX(extraData.headPitch * ((float) Math.PI / 180F));
 		head.setRotationY(extraData.netHeadYaw * ((float) Math.PI / 180F));
 	}
