@@ -15,10 +15,13 @@ In order to work with geckolib animated models and export them properly into you
 ![image](https://github.com/Goodbird-git/Geckolib-Unofficial-1.7.10/assets/80464896/74ad1053-8633-4903-96f4-4b2ad87d9adb)  
 Then you need to create your model and animate it. In this wiki I'll not explain how to do that, since there are already a lot of guides that will explain you how to do that. For example, here is a [playlist](https://www.youtube.com/playlist?list=PL9nKO8l3c9MMSHujlY_fz-g7BnwDcmxAH) with some useful videos on this topic.  
 When the blockbench model is created, you need to split it into three files. 
+### Model file
 The first one is the model file. In order to create it, you need to press Export Geckolib Model button:  
 ![image](https://github.com/Goodbird-git/Geckolib-Unofficial-1.7.10/assets/80464896/ab0dd688-fbf6-47f2-8a4f-304b8d13047a)  
+### Animation file
 The second one is the animation file. While creating and animating your model, you should have already created this file. But if you don't know where it is located, you can press Show in file explorer button and it will show you this file:  
 ![image](https://github.com/Goodbird-git/Geckolib-Unofficial-1.7.10/assets/80464896/bf8dd0c8-5cbc-43fe-9f8a-5794416d2de0)  
+### Texture file
 The third and the last resource file is the texture. You should also have already created this file. And again you can right click on the texture and press the Show in file explorer button so that it will tell you the location of your texture:  
 ![image](https://github.com/Goodbird-git/Geckolib-Unofficial-1.7.10/assets/80464896/ed329dce-bef3-45be-9756-a061afbe77fe)  
 Now it's time to start forming your mod structure. Every mod contains **java** and **resources** folders. The first one is for the mod code, and the second is for the non-code resources. In this section we will prepare the resources folder. You need to create an **assets** folder in it. Then the assets folder in its turn should have a folder with the name of your **modid**. In my case I'm working right in the geckolib, so I'll use geckolib3 as my modid. But your mod should have it's own unique modid. From now I'll call this **resources root**. The resource root should contain three special folders. Those are **animations**, **geo** and **textures**. All of the animation files should be placed in the **animations** folder. All of the geckolib model files should be placed into the **geo** folder. And the textures folder is usually split into block, item, model and etc. I will place my model texture at the resources/assets/geckolib3/textures/model/entity folder.  
@@ -29,6 +32,7 @@ As an example I'm going to create a simple bat entity. So I have all of the file
 ## Code
 Now let's move on to the code part of our mod. When creating a mod, a modwriter usually creates three nested folders in the java folder. So the path will look like that: java/domain/username/modid. Modders often use the code of their country as a domain, or it can be just com or net. The username is just the username of the main creator of the mod. And the modid is the unique id of the mod you are writing. But since it is just an example and I'm working in the geckolib mod itself, I'll use java/software/bernie/example. I'll then refer to this folder as the **mod root**.  
 After the creation of a mod root, we need to create to separate it into separate folders(packages) related to specific subjects. The first folder we will create is the **entity** folder. It will contain classes describing the entities our mod adds.   
+### Entity
 Now it's time to create a GeoExampleEntity class which will be located in the entity folder.  
 *From now on, a lot of things will be explained as comments to the code in special code sections.*  
 ```java
@@ -93,6 +97,7 @@ public class GeoExampleEntity extends EntityCreature implements IAnimatable, IAn
 	}
 }
 ```
+### Model
 Then let's create a **client** folder in our mod root. Here will be all of the client-side classes, such as models and renderers. Now in the client folder let's create separate folders for the models and for the renderers. Each of those folder is usually split into armor, entity, tile, item, etc...  
 So now let's create a model class which will be located add modroot/client/model/entity and will be called ExampleEntityModel.  
 ```java
@@ -142,6 +147,7 @@ public class ExampleEntityModel extends AnimatedTickingGeoModel<GeoExampleEntity
 	}
 }
 ```  
+### Renderer
 After we created a model class, we need to create a renderer class, which tells the rendering system how to render the model. Actually, geckolib already provides all of the code on how to render the model in the GeoEntityRenderer class. What you can do is to change slightly the way it will be rendered, for example by changing the color modifier applied while rendering. Our renderer class will be located add modroot/client/renderer/entity and will be called ExampleGeoRenderer.  
 ```java
 package software.bernie.example.client.renderer.entity; //The package our class is located in
