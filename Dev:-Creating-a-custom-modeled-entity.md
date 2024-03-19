@@ -180,9 +180,15 @@ public class ExampleGeoRenderer extends GeoEntityRenderer<GeoExampleEntity> {
 Registration is one of the most important part of writing any mod. By doing the registration we tell the Minecraft itself that we created something and that we want it to appear ingame. The registration can be performed in the main mod class in the function subscribed on the Pre-Initialisation and Initialisation events, or it can be done in the Common and Client proxies which is the best way to go, since it separates the client-only registrations from the main registration process, making the mod compatible with the server.  
 In our case, we need to register the entity class and the renderer class.
 ### Entity
-The entity should be registered both on the server and the client side on the pre-init stage, meaning that it can be registered in the main mod class or in the CommonProxy. This can be done using this line
+The entity should be registered both on the server and the client side on the pre-init stage, meaning that it can be registered in the main mod class or in the CommonProxy. This can be done using this line:
 ```java
 //We register our entity class, GeoExampleEntity, we call the new entity "example", we set it's id to 0, 
 //We tell that this entity belongs to the geckolib mod, and tell some information about the tracking range and velocity updates (not that important in our case)
-EntityRegistry.registerModEntity(GeoExampleEntity.class,"example",0,GeckoLibMod.instance,160,2,false);
+EntityRegistry.registerModEntity(GeoExampleEntity.class, "example", 0, GeckoLibMod.instance, 160, 2, false);
+```
+### Renderer
+The renderer is a client-only class, so it should be registered only on the client side on the init stage(after the entity is registered). This means that this class can be registered in a separated function of the main class annotated with @SideOnly(Side.CLIENT), or it can be registered int the ClientProxy. This can be done using this line:
+```java
+//We tell that we want to link our renderer to our entity class
+RenderingRegistry.registerEntityRenderingHandler(GeoExampleEntity.class, new ExampleGeoRenderer());
 ```
