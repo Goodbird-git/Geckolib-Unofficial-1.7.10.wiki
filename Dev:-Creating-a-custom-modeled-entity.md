@@ -176,3 +176,13 @@ public class ExampleGeoRenderer extends GeoEntityRenderer<GeoExampleEntity> {
     	}
 }
 ```
+## Registration
+Registration is one of the most important part of writing any mod. By doing the registration we tell the Minecraft itself that we created something and that we want it to appear ingame. The registration can be performed in the main mod class in the function subscribed on the Pre-Initialisation and Initialisation events, or it can be done in the Common and Client proxies which is the best way to go, since it separates the client-only registrations from the main registration process, making the mod compatible with the server.  
+In our case, we need to register the entity class and the renderer class.
+### Entity
+The entity should be registered both on the server and the client side on the pre-init stage, meaning that it can be registered in the main mod class or in the CommonProxy. This can be done using this line
+```java
+//We register our entity class, GeoExampleEntity, we call the new entity "example", we set it's id to 0, 
+//We tell that this entity belongs to the geckolib mod, and tell some information about the tracking range and velocity updates (not that important in our case)
+EntityRegistry.registerModEntity(GeoExampleEntity.class,"example",0,GeckoLibMod.instance,160,2,false);
+```
